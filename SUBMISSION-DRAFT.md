@@ -1,13 +1,8 @@
 # Draf Submisi DoraHacks — Tavern Board (Gnome Tavern)
 
-**Status draf — BELUM di-submit. Repo GitHub sedang dibuat via browser; isi link repo begitu jadi.**
+**Status draf — BELUM di-submit. Repo SUDAH ADA dan terisi (29 Nov 2026 ~02:08 WIB).**
 
-## Data submisi
-
-- **Hackathon:** Gnome Tavern Hackathon (Gno.land)
-- **Nama proyek:** Tavern Board
-- **Deadline:** 18 Des 2026 08:00 WIB. Penilaian 18–22 Des, finalis 22 Des, demo final 24 Des, pemenang 24 Des.
-- **Repo:** (isi setelah repo `tavernboard` jadi dan diisi)
+- **Repo:** https://github.com/keybot111/tavernboard — commit `81320ce1` (26 file: realm, render, tes, docs; video mp4 + frame PNG tidak ikut push karena GitHub push hanya teks — video submisi tetap via YouTube/Loom)
 - **Demo video:** sertakan link video demo dalam submisi (YouTube/Loom; mp4 di repo ini hanya sumber)
 - **Live:** https://onyx.testnets.gno.land/r/g1vcx5jucedrvyr8wr9u5y69zw5eq6u779k54stc/tavernboard
 
@@ -29,7 +24,7 @@ Batasan yang dinyatakan jujur: poster adalah penilai bukti (tidak ada juri otoma
 
 ## Checklist sebelum submit
 
-- [ ] Repo `tavernboard` dibuat, kode di-push
+- [ ] Repo `tavernboard` dibuat, kode di-push — SELESAI 29 Nov 02:08 WIB (commit `81320ce1`)
 - [ ] Demo video diunggah ke YouTube/Loom (link video)
 - [ ] README + docs/ARCHITECTURE.md + docs/DEMO-SCRIPT.md + VERIFICATION.md di repo (pastikan isinya mencakup 5 bagian BUIDL: Summary, Motivation, Design, How to Use/Run, Links)
 - [ ] User review draf ini
