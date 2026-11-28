@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { width:1280px; height:720px; background:#101623; color:#e8ecf4;
+  font-family:'DejaVu Sans',sans-serif; overflow:hidden; }
+.slide { width:1280px; height:720px; padding:48px 64px; position:relative; }
+h1 { font-size:52px; line-height:1.15; }
+h2 { font-size:30px; color:#f5c66b; margin-bottom:18px; }
+p, li { font-size:22px; line-height:1.5; }
+.small { font-size:17px; color:#9aa7bd; }
+.mono { font-family:'DejaVu Sans Mono',monospace; font-size:19px; word-break:break-all; }
+.tag { position:absolute; top:24px; right:32px; background:#2b2113; color:#f5c66b;
+  border:1px solid #6b5223; padding:6px 14px; border-radius:6px; font-size:16px; font-weight:bold; }
+.footer { position:absolute; bottom:22px; left:64px; right:64px; font-size:15px; color:#7d8aa5;
+  border-top:1px solid #2a3348; padding-top:12px; }
+.accent { color:#f5c66b; } .green { color:#4ade80; }
+.term { background:#0a0e18; border:1px solid #2a3348; border-radius:10px; padding:20px 24px;
+  font-family:'DejaVu Sans Mono',monospace; font-size:18px; line-height:1.6; }
+.term .cmd { color:#f5c66b; } .term .ok { color:#4ade80; } .term .dim { color:#7d8aa5; }
+ul { padding-left:26px; } li { margin-bottom:10px; }
+</style></head>
+<body><div class="slide"><div class="tag">TAVERN BOARD · GNO.LAND ONYX TESTNET</div>
+<h2>Worker claims, submits proof</h2>
+<div class="term">
+<span class="dim">$ gnokey maketx call … -func "ClaimTask" -args "1" … tavern-worker</span><br>
+<span class="ok">✓ height 1,460,697 · TaskClaimed — worker g1lf8e…</span><br>
+<span class="dim">tx XvKf5ocT0UdyQKGj8NnyliAOxUaICLHWn0Aljm6zRhU=</span><br><br>
+<span class="dim">$ gnokey maketx call … -func "SubmitProof" -args "1" \</span><br>
+<span class="dim">&nbsp;&nbsp;-args "Done: https://github.com/example/repo/pull/7" … tavern-worker</span><br>
+<span class="ok">✓ height 1,460,700 · ProofSubmitted — proof link on record</span><br>
+<span class="dim">tx qcI/5Ye72Xc6l0sISaRTvF0XnISDTXlw7NSjIFqu8o8=</span>
+</div>
+<p style="margin-top:20px">Only the claiming worker can submit proof. The poster — not the worker — decides whether the proof is good enough.</p>
+<div class="footer">Tavern Board — Gno.land testnet (Onyx, chain onyx-1) · testnet GNOT only, bukan uang asli · Live demo 28 Nov 2026</div></div></body></html>
