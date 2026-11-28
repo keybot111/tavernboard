@@ -4,10 +4,29 @@
 > Live realm: https://onyx.testnets.gno.land/r/g1vcx5jucedrvyr8wr9u5y69zw5eq6u779k54stc/tavernboard
 > Realm path: `gno.land/r/g1vcx5jucedrvyr8wr9u5y69zw5eq6u779k54stc/tavernboard`
 
+## Summary
+
 Post a task, lock its reward in escrow, and let anyone in the tavern claim it.
 The worker submits proof, you approve, and the escrow pays out — all on-chain,
 no middleman, no frontend server. The board itself is the UI: gnoweb renders
 it straight from the realm.
+
+## Motivation
+
+Gno.land already has escrow (MilestoneEscrow, bilateral) and forums (Boards,
+no money) — but no open marketplace where anyone can post paid micro-work
+with escrow. Tavern Board is that missing piece, built the way the ecosystem
+itself works: one realm, gnoweb as the frontend, ugnot as the money.
+
+## Design and Architecture
+
+The realm is a 6-status state machine (Open / Claimed / Submitted / Done /
+Cancelled / Expired) with 8 crossing functions and 4 read-only functions.
+`PostTask` is the only payable function (guarded by `IsUserCall()` +
+`OriginSend()`); coins move under checks-effects-interactions, and the
+invariant `locked + paid + refunded == deposited` is computed two independent
+ways and checked live on the `/stats` route. Full design, threat model and
+security checklist: `docs/ARCHITECTURE.md`.
 
 ## How it works
 
@@ -28,7 +47,7 @@ locked + paid + refunded == deposited
 
 The `/stats` route of the realm checks it live, two independent ways.
 
-## Try it (Onyx testnet)
+## How to Use/Run
 
 Get free testnet GNOT at https://faucet.gno.land (paste your `g1...`
 address, pick Onyx). 1 GNOT = 1,000,000 ugnot.
@@ -101,6 +120,13 @@ gnodev .                          # local devnet + hot reload at http://localhos
 Test coverage: 10 suites, all passing (`gno test -v .`).
 See `VERIFICATION.md` for the full list and the live testnet evidence.
 
+## Links
+
+- Live realm (Onyx testnet): https://onyx.testnets.gno.land/r/g1vcx5jucedrvyr8wr9u5y69zw5eq6u779k54stc/tavernboard
+- Repo: https://github.com/keybot111/tavernboard
+- Demo video: https://www.youtube.com/watch?v=65KkOtCgCjA
+- Docs: `docs/ARCHITECTURE.md`, `docs/DEMO-SCRIPT.md`, `VERIFICATION.md`
+
 ## Security design (summary)
 
 - Caller identity always comes from `cur.Previous().Address()` — never from a parameter.
@@ -112,10 +138,3 @@ See `VERIFICATION.md` for the full list and the live testnet evidence.
 - Getters return value copies, never pointers to mutable state.
 - User text is sanitized before it reaches Markdown (`Render`).
 - Full checklist + threat model: `docs/ARCHITECTURE.md`.
-
-## Why a task board
-
-Gno.land already has escrow (MilestoneEscrow, bilateral) and forums (Boards,
-no money) — but no open marketplace where anyone can post paid micro-work
-with escrow. Tavern Board is that missing piece, built the way the ecosystem
-itself works: one realm, gnoweb as the frontend, ugnot as the money.
